@@ -1,3 +1,4 @@
+# coding: utf-8
 # frozen_string_literal: true
 
 $stdout.sync = true
@@ -401,7 +402,10 @@ module Sidekiq # :nodoc:
     def parse_config(path)
       erb = ERB.new(File.read(path), trim_mode: "-")
       erb.filename = File.expand_path(path)
-      opts = YAML.safe_load(erb.result, permitted_classes: [Symbol], aliases: true) || {}
+      # Originally
+      # opts = YAML.safe_load(erb.result, permitted_classes: [Symbol], aliases: true) || {}
+      # But I need this to use old psych
+      opts = YAML.safe_load(erb.result) || {}
 
       if opts.respond_to? :deep_symbolize_keys!
         opts.deep_symbolize_keys!

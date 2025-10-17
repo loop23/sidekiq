@@ -405,7 +405,7 @@ module Sidekiq # :nodoc:
       # Originally
       # opts = YAML.safe_load(erb.result, permitted_classes: [Symbol], aliases: true) || {}
       # But I need this to use old psych
-      opts = YAML.safe_load(erb.result) || {}
+      opts = YAML.load(erb.result) || {}
 
       if opts.respond_to? :deep_symbolize_keys!
         opts.deep_symbolize_keys!
